@@ -1,0 +1,21 @@
+import axios from 'axios'
+
+const API = axios.create({
+    baseURL: "http://localhost:5000/api/auth"
+})
+
+export const loginUser = async (data) => {
+    const response = await API.post("/login", data);
+    console.log(response)
+    return response.data;
+};
+
+export const verifyUsers = async (token) => {
+    const response = await API.get("/verify", {
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    })
+    console.log(response)
+    return response.data
+}
